@@ -72,7 +72,10 @@ public final class BombaRenderer {
 
         MinecraftClient client = MinecraftClient.getInstance();
         TextRenderer textRenderer = client.textRenderer;
-        Text text = Text.literal(label).formatted(net.minecraft.util.Formatting.RED, net.minecraft.util.Formatting.BOLD);
+        net.minecraft.text.Style style = net.minecraft.text.Style.EMPTY
+                .withColor(net.minecraft.text.TextColor.fromRgb(BombaConfig.textColor))
+                .withBold(BombaConfig.bold);
+        Text text = Text.literal(label).setStyle(style);
 
         matrices.push();
         matrices.translate(x, y, z);
@@ -87,7 +90,7 @@ public final class BombaRenderer {
                 text,
                 xOffset,
                 0,
-                0xFFFFFF,
+                BombaConfig.textColor,
                 false,
                 matrix,
                 consumers,

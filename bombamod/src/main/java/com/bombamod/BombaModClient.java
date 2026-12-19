@@ -7,17 +7,39 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.UUID;
 
 public class BombaModClient implements ClientModInitializer {
 
+    private static KeyBinding openConfigKey;
+
     @Override
     public void onInitializeClient() {
-        ClientTickEvents.END_CLIENT_TICK.register(client -> BombaManager.tick());
+        BombaConfig.load();
+
+        openConfigKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.bombamod.open_config",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_B,
+                "category.bombamod"
+        ));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            BombaManager.tick();
+            while (openConfigKey.wasPressed()) {
+                if (client.currentScreen == null) {
+                    client.setScreen(new BombaConfigScreen());
+                }
+            }
+        });
 
         BombaRenderer.register();
 

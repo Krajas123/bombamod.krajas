@@ -13,6 +13,17 @@ To wyłącznie efekt kliencki (lokalne ukrywanie renderu + własny tekst w
 świecie). Mod nie wysyła żadnych pakietów do serwera związanych z tą funkcją
 i nie wpływa na rozgrywkę innych graczy.
 
+## Ustawienia wyglądu (GUI)
+Naciśnij klawisz **B** (domyślny, można zmienić w Ustawienia -> Sterowanie ->
+kategoria "BombaMod"), żeby otworzyć okienko, w którym zmienisz kolor i
+pogrubienie napisu "BOMBA 60..0" nad głową gracza. Ustawienia zapisują się do
+`config/bombamod.properties` i przetrwają restart gry.
+
+Uwaga: domyślnie NIE jest to klawisz Q, bo Q w zwykłym Minecrafcie służy do
+wyrzucania przedmiotu z ręki - przypięcie tam czegoś innego powodowałoby, że
+oba działania odpalałyby się razem. Jeśli mimo to chcesz Q, możesz to zmienić
+w Sterowaniu, ale miej świadomość tego konfliktu.
+
 ## Budowanie
 Wymagany Java 21 oraz dostęp do internetu (Gradle pobierze Minecrafta, Yarn,
 Fabric Loader i Fabric API).
